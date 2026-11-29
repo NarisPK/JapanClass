@@ -963,7 +963,7 @@ function renderCategoryTabs() {
             { id: 'kanji_exam', label: '📝 พาร์ทคันจิ', count: '292 ข้อ' },
             { id: 'grammar', label: '⛩️ ไวยากรณ์', count: '118 ข้อ' },
             { id: 'reading', label: '📖 การอ่าน', count: '44 ข้อ' },
-            { id: 'listening', label: '🎧 การฟัง', count: '28 ข้อ' }
+            { id: 'listening', label: '🎧 การฟัง', count: '56 ข้อ (2 ชุด)' }
         ];
         container.innerHTML = tabs.map(t => {
             const isActive = currentCategoryTab === t.id;
@@ -1132,9 +1132,10 @@ function renderModesList() {
     // พาร์ทการฟัง (聴解) สำหรับ JLPT N4 (Book 5)
     if (currentBook === 5 && currentCategoryTab === 'listening') {
         const listeningOrder = [
-            'jlpt_n4_listening_2021_12'
+            'jlpt_n4_listening_2021_12',
+            'jlpt_n4_listening_2014_12'
         ];
-        
+
         listeningOrder.forEach(key => {
             const mode = allQuizModes[key];
             if (!mode) return;
@@ -1156,7 +1157,7 @@ function renderModesList() {
                     <span class="text-[9px] font-black px-2.5 py-1 rounded-full bg-purple-600 text-white shrink-0 shadow-xs">🎧 รวมครบ 28 ข้อ</span>
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-indigo-100/70 flex items-center justify-between text-[10px] text-indigo-700 font-bold">
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-volume-high text-indigo-500 animate-pulse"></i> ไฟล์เสียงแท้ JLPT 2021/12 (もんだい 1-4)</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-volume-high text-indigo-500 animate-pulse"></i> ${mode.subtitle || 'ไฟล์เสียงแท้ JLPT (もんだい 1-4)'}</span>
                     <button class="px-3 py-1.5 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-lg shadow-sm font-extrabold text-[10px] transition-transform active:scale-95 flex items-center gap-1">
                         เริ่มทำแบบทดสอบ <i class="fa-solid fa-arrow-right text-[8px]"></i>
                     </button>
