@@ -446,6 +446,29 @@ const bookConfigs = {
         badgeColor: "text-purple-500",
         badgeIcon: "fa-award",
         mascotMsg: "ยินดีต้อนรับสู่ คลังข้อสอบ JLPT N4 ค๊า! 🎯 เลือกฝึกพาร์ทคันจิ ไวยากรณ์ หรือดูโครงสร้างพาร์ทการอ่านและการฟังได้เลยนะคะ!"
+    },
+    6: {
+        num: 6,
+        title: "いろどり 生活の日本語 (Irodori)",
+        rangeText: "ภาษาญี่ปุ่นในการดำรงชีวิต (入門 A1・初級1 A2・初級2 A2)",
+        vocabLabel: "🎨 ควิซคำศัพท์",
+        flashcardLabel: "🎴 บัตรคำศัพท์",
+        grammarLabel: "🏮 สำนวน & กิจกรรม",
+        grammarSub: "生活の日本語",
+        themeGrad: "from-teal-500 to-cyan-600",
+        themeShadow: "shadow-teal-300/30",
+        activeClass: "py-2.5 px-2.5 rounded-xl font-black text-xs transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-teal-300/30",
+        inactiveClass: "py-2.5 px-2.5 rounded-xl font-bold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-700",
+        btnLabel: "🎨 いろどり",
+        headerBg: "from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-teal-300/30",
+        cardBgVocab: "from-teal-100 to-cyan-200/50 border-teal-200 text-teal-800 hover:border-teal-300 hover:from-teal-200/60 hover:to-cyan-200/70",
+        cardBgGrammar: "from-teal-50 to-cyan-100/70 border-teal-200 text-teal-900 hover:border-teal-300 hover:from-teal-100 hover:to-cyan-100",
+        borderClass: "border-teal-100",
+        textTitle: "text-teal-950 dark:text-white",
+        textSub: "text-teal-600/80 dark:text-teal-300",
+        badgeColor: "text-teal-500",
+        badgeIcon: "fa-palette",
+        mascotMsg: "ยินดีต้อนรับสู่โหมด いろどり (生活の日本語) ค๊า! 🎨✨ มาฝึกภาษาญี่ปุ่นสำหรับใช้ในชีวิตประจำวันจริงกันนะคะ!"
     }
 };
 
@@ -880,7 +903,7 @@ let currentBook = 1;
 let currentCategoryTab = 'vocab';
 
 function switchBook(bookNum) {
-    const num = Math.max(1, Math.min(5, parseInt(bookNum, 10) || 1));
+    const num = Math.max(1, Math.min(6, parseInt(bookNum, 10) || 1));
     currentBook = num;
     try {
         window.location.hash = `book${currentBook}`;
@@ -892,8 +915,8 @@ function switchBook(bookNum) {
     const subtitleEl = document.getElementById('main-book-subtitle');
     if (subtitleEl) subtitleEl.innerText = `${cfg.title} (${cfg.rangeText})`;
 
-    // ปรับเปลี่ยนสถานะปุ่มกดเลือกเล่มทั้ง 5 ปุ่ม
-    for (let b = 1; b <= 5; b++) {
+    // ปรับเปลี่ยนสถานะปุ่มกดเลือกเล่มทั้ง 6 ปุ่ม
+    for (let b = 1; b <= 6; b++) {
         const btn = document.getElementById(`book-${b}-btn`);
         if (btn) {
             const bCfg = bookConfigs[b];
@@ -912,14 +935,14 @@ function switchBook(bookNum) {
         headerToggleBtn.className = `bg-gradient-to-r ${cfg.headerBg} text-white font-extrabold text-[10px] md:text-xs py-2 px-3 rounded-xl transition duration-150 flex items-center gap-1.5 active:scale-95 shadow-md`;
     }
     if (headerToggleText) {
-        const nextBook = (currentBook % 5) + 1;
-        headerToggleText.innerHTML = (nextBook === 5) ? `สลับไป คลังข้อสอบ N4 ➔` : `สลับไป เล่ม ${nextBook} ➔`;
+        const nextBook = (currentBook % 6) + 1;
+        headerToggleText.innerHTML = (nextBook === 5) ? `สลับไป คลังข้อสอบ N4 ➔` : (nextBook === 6 ? `สลับไป いろどり ➔` : `สลับไป เล่ม ${nextBook} ➔`);
     }
 
     // ปรับเปลี่ยนข้อความปุ่มแจ้งเพิ่มคำศัพท์ในหน้านี้
     const suggestInBookText = document.getElementById('btn-suggest-in-book-text');
     if (suggestInBookText) {
-        suggestInBookText.innerText = (currentBook === 5) ? `➕ แจ้งเพิ่มคำศัพท์ (JLPT N4)` : `➕ แจ้งเพิ่มคลังคำศัพท์ (เล่ม ${currentBook})`;
+        suggestInBookText.innerText = (currentBook === 5) ? `➕ แจ้งเพิ่มคำศัพท์ (JLPT N4)` : (currentBook === 6 ? `➕ แจ้งเพิ่มคำศัพท์ (いろどり)` : `➕ แจ้งเพิ่มคลังคำศัพท์ (เล่ม ${currentBook})`);
     }
 
     mascotTalk(cfg.mascotMsg, 'happy');
@@ -937,7 +960,7 @@ function switchBook(bookNum) {
 }
 
 function cycleBook() {
-    const next = (currentBook % 5) + 1;
+    const next = (currentBook % 6) + 1;
     switchBook(next);
 }
 
@@ -969,6 +992,25 @@ function renderCategoryTabs() {
             const isActive = currentCategoryTab === t.id;
             const activeStyle = `bg-gradient-to-r ${cfg.themeGrad} text-white ${cfg.themeShadow} font-black shadow-sm`;
             const inactiveStyle = `text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-slate-700/60 font-bold bg-white/60 dark:bg-slate-800/60`;
+            return `
+                <button onclick="switchCategoryTab('${t.id}')"
+                    class="py-2.5 px-2 rounded-xl text-xs transition-all duration-200 flex flex-col items-center justify-center gap-0.5 ${isActive ? activeStyle : inactiveStyle}">
+                    <span>${t.label}</span>
+                    <span class="text-[9.5px] opacity-85 font-extrabold">${t.count}</span>
+                </button>
+            `;
+        }).join('');
+    } else if (currentBook === 6) {
+        container.className = "grid grid-cols-3 gap-2 p-1.5 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-teal-100 dark:border-slate-700 max-w-xl mx-auto shadow-sm";
+        const tabs = [
+            { id: 'vocab', label: '🎨 ควิซคำศัพท์', count: 'หมวดชีวิตประจำวัน' },
+            { id: 'flashcard', label: '🎴 บัตรคำศัพท์', count: 'ควิกเล็ท ↺' },
+            { id: 'grammar', label: '🏮 สำนวน & กิจกรรม', count: '生活の日本語' }
+        ];
+        container.innerHTML = tabs.map(t => {
+            const isActive = currentCategoryTab === t.id;
+            const activeStyle = `bg-gradient-to-r ${cfg.themeGrad} text-white ${cfg.themeShadow} font-black shadow-sm`;
+            const inactiveStyle = `text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-700/60 font-bold bg-white/60 dark:bg-slate-800/60`;
             return `
                 <button onclick="switchCategoryTab('${t.id}')"
                     class="py-2.5 px-2 rounded-xl text-xs transition-all duration-200 flex flex-col items-center justify-center gap-0.5 ${isActive ? activeStyle : inactiveStyle}">
@@ -1026,7 +1068,7 @@ function initHomepage() {
         const match = window.location.hash.match(/book(\d)/);
         if (match && match[1]) {
             const b = parseInt(match[1], 10);
-            if (b >= 1 && b <= 5) {
+            if (b >= 1 && b <= 6) {
                 currentBook = b;
             }
         }

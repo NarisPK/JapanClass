@@ -487,3 +487,10 @@ if (typeof jlptN4ListeningData !== 'undefined') {
         defaultQuizModes[k] = jlptN4ListeningData[k];
     });
 }
+
+// ผนวกข้อมูลบทเรียนภาษาญี่ปุ่นเพื่อการดำรงชีวิต いろどり (Irodori: 生活の日本語)
+if (typeof irodoriData !== 'undefined') {
+    Object.keys(irodoriData).forEach(k => {
+        defaultQuizModes[k] = irodoriData[k];
+    });
+}
