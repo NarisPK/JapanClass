@@ -963,7 +963,7 @@ function renderCategoryTabs() {
             { id: 'kanji_exam', label: '📝 พาร์ทคันจิ', count: '292 ข้อ' },
             { id: 'grammar', label: '⛩️ ไวยากรณ์', count: '118 ข้อ' },
             { id: 'reading', label: '📖 การอ่าน', count: '44 ข้อ' },
-            { id: 'listening', label: '🎧 การฟัง', count: '56 ข้อ (2 ชุด)' }
+            { id: 'listening', label: '🎧 การฟัง', count: '84 ข้อ (3 ชุด)' }
         ];
         container.innerHTML = tabs.map(t => {
             const isActive = currentCategoryTab === t.id;
@@ -1133,7 +1133,8 @@ function renderModesList() {
     if (currentBook === 5 && currentCategoryTab === 'listening') {
         const listeningOrder = [
             'jlpt_n4_listening_2021_12',
-            'jlpt_n4_listening_2014_12'
+            'jlpt_n4_listening_2014_12',
+            'jlpt_n4_listening_2013_12'
         ];
 
         listeningOrder.forEach(key => {
@@ -2680,6 +2681,9 @@ function loadQuestion() {
     if (activeMode.isListening) {
         // --- โหมดข้อสอบการฟัง JLPT N4 (Listening Mode) ---
         if (listeningQuestionCard) listeningQuestionCard.classList.remove('hidden');
+        if (grammarSentenceCard) grammarSentenceCard.classList.add('hidden');
+        if (readingPassageCard) readingPassageCard.classList.add('hidden');
+        if (mediaCardContainer) mediaCardContainer.classList.add('hidden');
 
         mascotTalk(`ข้อสอบการฟังข้อที่ ${currentQuestion + 1}! กดฟังเสียงแล้วจับใจความให้ถูกต้องนะคะ 🎧✨`, 'idle');
 
@@ -2788,6 +2792,7 @@ function loadQuestion() {
         }
     } else if (activeMode.isGrammar) {
         // --- โหมดไวยากรณ์ เติมคำช่วย (Grammar Particle Mode) ---
+        if (listeningQuestionCard) listeningQuestionCard.classList.add('hidden');
         if (readingPassageCard) readingPassageCard.classList.add('hidden');
         if (mediaCardContainer) mediaCardContainer.classList.add('hidden');
         if (grammarSentenceCard) grammarSentenceCard.classList.remove('hidden');
@@ -2825,6 +2830,7 @@ function loadQuestion() {
         }
     } else {
         // --- โหมดคำศัพท์ปกติ (Vocabulary Mode) ---
+        if (listeningQuestionCard) listeningQuestionCard.classList.add('hidden');
         if (readingPassageCard) readingPassageCard.classList.add('hidden');
         if (grammarSentenceCard) grammarSentenceCard.classList.add('hidden');
         if (grammarExpBox) grammarExpBox.classList.add('hidden');
