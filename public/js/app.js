@@ -449,26 +449,26 @@ const bookConfigs = {
     },
     6: {
         num: 6,
-        title: "いろどり 生活の日本語 (Irodori)",
-        rangeText: "ภาษาญี่ปุ่นในการดำรงชีวิต (入門 A1・初級1 A2・初級2 A2)",
-        vocabLabel: "🎨 ควิซคำศัพท์",
-        flashcardLabel: "🎴 บัตรคำศัพท์",
-        grammarLabel: "🏮 สำนวน & กิจกรรม",
-        grammarSub: "生活の日本語",
-        themeGrad: "from-teal-500 to-cyan-600",
-        themeShadow: "shadow-teal-300/30",
-        activeClass: "py-2.5 px-2.5 rounded-xl font-black text-xs transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-teal-300/30",
-        inactiveClass: "py-2.5 px-2.5 rounded-xl font-bold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-700",
-        btnLabel: "🎨 いろどり",
-        headerBg: "from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 shadow-teal-300/30",
-        cardBgVocab: "from-teal-100 to-cyan-200/50 border-teal-200 text-teal-800 hover:border-teal-300 hover:from-teal-200/60 hover:to-cyan-200/70",
-        cardBgGrammar: "from-teal-50 to-cyan-100/70 border-teal-200 text-teal-900 hover:border-teal-300 hover:from-teal-100 hover:to-cyan-100",
-        borderClass: "border-teal-100",
-        textTitle: "text-teal-950 dark:text-white",
-        textSub: "text-teal-600/80 dark:text-teal-300",
-        badgeColor: "text-teal-500",
-        badgeIcon: "fa-palette",
-        mascotMsg: "ยินดีต้อนรับสู่โหมด いろどり (生活の日本語) ค๊า! 🎨✨ มาฝึกภาษาญี่ปุ่นสำหรับใช้ในชีวิตประจำวันจริงกันนะคะ!"
+        title: "日本語総まとめ N3 (Nihongo Sou Matome N3)",
+        rangeText: "คลังคำศัพท์ & ไวยากรณ์ N3 (総まとめ 語彙・文法)",
+        vocabLabel: "📘 ควิซคำศัพท์ N3",
+        flashcardLabel: "🎴 บัตรคำศัพท์ N3",
+        grammarLabel: "⛩️ ไวยากรณ์ N3",
+        grammarSub: "総まとめ N3",
+        themeGrad: "from-blue-600 to-indigo-600",
+        themeShadow: "shadow-blue-300/30",
+        activeClass: "py-2.5 px-2.5 rounded-xl font-black text-xs transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-300/30",
+        inactiveClass: "py-2.5 px-2.5 rounded-xl font-bold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-700",
+        btnLabel: "📘 N3 (総まとめ)",
+        headerBg: "from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-blue-300/30",
+        cardBgVocab: "from-blue-100 to-indigo-200/50 border-blue-200 text-blue-800 hover:border-blue-300 hover:from-blue-200/60 hover:to-indigo-200/70",
+        cardBgGrammar: "from-indigo-50 to-blue-100/70 border-indigo-200 text-indigo-900 hover:border-indigo-300 hover:from-indigo-100 hover:to-blue-100",
+        borderClass: "border-blue-100",
+        textTitle: "text-blue-950 dark:text-white",
+        textSub: "text-blue-600/80 dark:text-blue-300",
+        badgeColor: "text-blue-500",
+        badgeIcon: "fa-book-bookmark",
+        mascotMsg: "ยินดีต้อนรับสู่โหมด 日本語総まとめ N3 ค๊า! 📘✨ มาติวคำศัพท์ระดับ JLPT N3 สัปดาห์ที่ 1 วันที่ 1 กันเลยนะค๊า!"
     }
 };
 
@@ -495,6 +495,13 @@ function loadQuizDatabase() {
     if (typeof jlptN4KanjiExamData !== 'undefined') {
         Object.keys(jlptN4KanjiExamData).forEach(k => {
             allQuizModes[k] = jlptN4KanjiExamData[k];
+        });
+    }
+
+    // ผนวกข้อมูลคำศัพท์และข้อสอบ JLPT N3 (日本語総まとめ N3)
+    if (typeof n3SouMatomeData !== 'undefined') {
+        Object.keys(n3SouMatomeData).forEach(k => {
+            allQuizModes[k] = n3SouMatomeData[k];
         });
     }
 
@@ -936,13 +943,13 @@ function switchBook(bookNum) {
     }
     if (headerToggleText) {
         const nextBook = (currentBook % 6) + 1;
-        headerToggleText.innerHTML = (nextBook === 5) ? `สลับไป คลังข้อสอบ N4 ➔` : (nextBook === 6 ? `สลับไป いろどり ➔` : `สลับไป เล่ม ${nextBook} ➔`);
+        headerToggleText.innerHTML = (nextBook === 5) ? `สลับไป คลังข้อสอบ N4 ➔` : (nextBook === 6 ? `สลับไป N3 (総まとめ) ➔` : `สลับไป เล่ม ${nextBook} ➔`);
     }
 
     // ปรับเปลี่ยนข้อความปุ่มแจ้งเพิ่มคำศัพท์ในหน้านี้
     const suggestInBookText = document.getElementById('btn-suggest-in-book-text');
     if (suggestInBookText) {
-        suggestInBookText.innerText = (currentBook === 5) ? `➕ แจ้งเพิ่มคำศัพท์ (JLPT N4)` : (currentBook === 6 ? `➕ แจ้งเพิ่มคำศัพท์ (いろどり)` : `➕ แจ้งเพิ่มคลังคำศัพท์ (เล่ม ${currentBook})`);
+        suggestInBookText.innerText = (currentBook === 5) ? `➕ แจ้งเพิ่มคำศัพท์ (JLPT N4)` : (currentBook === 6 ? `➕ แจ้งเพิ่มคำศัพท์ (JLPT N3)` : `➕ แจ้งเพิ่มคลังคำศัพท์ (เล่ม ${currentBook})`);
     }
 
     mascotTalk(cfg.mascotMsg, 'happy');
@@ -1001,16 +1008,16 @@ function renderCategoryTabs() {
             `;
         }).join('');
     } else if (currentBook === 6) {
-        container.className = "grid grid-cols-3 gap-2 p-1.5 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-teal-100 dark:border-slate-700 max-w-xl mx-auto shadow-sm";
+        container.className = "grid grid-cols-3 gap-2 p-1.5 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-blue-100 dark:border-slate-700 max-w-xl mx-auto shadow-sm";
         const tabs = [
-            { id: 'vocab', label: '🎨 ควิซคำศัพท์', count: 'หมวดชีวิตประจำวัน' },
-            { id: 'flashcard', label: '🎴 บัตรคำศัพท์', count: 'ควิกเล็ท ↺' },
-            { id: 'grammar', label: '🏮 สำนวน & กิจกรรม', count: '生活の日本語' }
+            { id: 'vocab', label: '📘 ควิซคำศัพท์ N3', count: '総まとめ 1-1' },
+            { id: 'flashcard', label: '🎴 บัตรคำศัพท์ N3', count: '39 คำ ↺' },
+            { id: 'grammar', label: '⛩️ ไวยากรณ์ N3', count: 'เร็วๆ นี้' }
         ];
         container.innerHTML = tabs.map(t => {
             const isActive = currentCategoryTab === t.id;
             const activeStyle = `bg-gradient-to-r ${cfg.themeGrad} text-white ${cfg.themeShadow} font-black shadow-sm`;
-            const inactiveStyle = `text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-700/60 font-bold bg-white/60 dark:bg-slate-800/60`;
+            const inactiveStyle = `text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-700/60 font-bold bg-white/60 dark:bg-slate-800/60`;
             return `
                 <button onclick="switchCategoryTab('${t.id}')"
                     class="py-2.5 px-2 rounded-xl text-xs transition-all duration-200 flex flex-col items-center justify-center gap-0.5 ${isActive ? activeStyle : inactiveStyle}">

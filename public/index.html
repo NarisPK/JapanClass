@@ -182,20 +182,20 @@
                     </div>
                 </div>
 
-                <!-- ป้ายแนะนำโหมด いろどり (Irodori Banner) ประจำแถบข้าง -->
-                <div class="mt-4 p-3 bg-gradient-to-br from-teal-50 via-cyan-50/70 to-emerald-50/60 dark:from-slate-800 dark:via-slate-800/90 dark:to-teal-900/40 rounded-2xl border-2 border-teal-200/90 dark:border-teal-800/80 text-left space-y-2 shadow-xs group cursor-pointer hover:border-teal-400 transition-all active:scale-[0.98]" onclick="switchBook(6)">
+                <!-- ป้ายแนะนำโหมด JLPT N3 (総まとめ) ประจำแถบข้าง -->
+                <div class="mt-4 p-3 bg-gradient-to-br from-blue-50 via-indigo-50/70 to-sky-50/60 dark:from-slate-800 dark:via-slate-800/90 dark:to-indigo-900/40 rounded-2xl border-2 border-blue-200/90 dark:border-blue-800/80 text-left space-y-2 shadow-xs group cursor-pointer hover:border-blue-400 transition-all active:scale-[0.98]" onclick="switchBook(6)">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-base">🎨</span>
-                            <span class="text-[11px] font-black text-teal-900 dark:text-teal-200 font-kawaii">โหมด いろどり</span>
+                            <span class="text-base">📘</span>
+                            <span class="text-[11px] font-black text-blue-900 dark:text-blue-200 font-kawaii">โหมด JLPT N3 (総まとめ)</span>
                         </div>
-                        <span class="text-[9px] font-black bg-teal-500 text-white px-2 py-0.5 rounded-full shadow-xs animate-pulse">NEW</span>
+                        <span class="text-[9px] font-black bg-blue-600 text-white px-2 py-0.5 rounded-full shadow-xs animate-pulse">NEW</span>
                     </div>
-                    <p class="text-[10px] text-teal-800/85 dark:text-teal-300/90 leading-relaxed font-medium">
-                        ภาษาญี่ปุ่นเพื่อการใช้ชีวิตในญี่ปุ่น (生活の日本語) มาตรฐาน Japan Foundation
+                    <p class="text-[10px] text-blue-800/85 dark:text-blue-300/90 leading-relaxed font-medium">
+                        คลังคำศัพท์และไวยากรณ์ระดับ JLPT N3 อ้างอิงหนังสือ 日本語総まとめ
                     </p>
-                    <button type="button" class="w-full py-1.5 px-3 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-extrabold text-[10px] rounded-xl shadow-xs transition-transform active:scale-95 flex items-center justify-center gap-1">
-                        <span>เข้าสู่โหมด いろどり</span> <i class="fa-solid fa-arrow-right text-[8px]"></i>
+                    <button type="button" class="w-full py-1.5 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-[10px] rounded-xl shadow-xs transition-transform active:scale-95 flex items-center justify-center gap-1">
+                        <span>เข้าสู่โหมด N3 (総まとめ)</span> <i class="fa-solid fa-arrow-right text-[8px]"></i>
                     </button>
                 </div>
             </div>
@@ -239,8 +239,8 @@
                             🎯 คลังข้อสอบ N4
                         </button>
                         <button id="book-6-btn" onclick="switchBook(6)"
-                            class="py-2.5 px-2.5 rounded-xl font-bold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-slate-700">
-                            🎨 いろどり
+                            class="py-2.5 px-2.5 rounded-xl font-bold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-700">
+                            📘 N3 (総まとめ)
                         </button>
                     </div>
 
@@ -1606,8 +1606,8 @@ function doGet(e) {
     <script src="js/kanjiExamHelper.js?v=0.0.1"></script>
     <!-- โหลดข้อมูลคำศัพท์เพิ่มเติมเฉพาะสำหรับโหมดบัตรคำศัพท์ (Flashcard Mode) บทที่ 1-50 -->
     <script src="js/data/flashcardExtraData.js"></script>
-    <!-- โหลดข้อมูลบทเรียนภาษาญี่ปุ่นเพื่อการดำรงชีวิต いろどり (Irodori) -->
-    <script src="js/data/irodoriData.js?v=0.0.1"></script>
+    <!-- โหลดข้อมูลบทเรียนและคำศัพท์ JLPT N3 (日本語総まとめ N3) -->
+    <script src="js/data/n3SouMatomeData.js?v=0.0.1"></script>
     <!-- โหลดตัวประกอบข้อมูลควิซหลัก -->
     <script src="js/quizData.js?v=0.0.8"></script>
     <!-- โหลดตัวรันเกม Logic หลัก (เพิ่ม v=3.5 ป้องกันเบราว์เซอร์มือถือค้างแคช) -->

@@ -488,9 +488,9 @@ if (typeof jlptN4ListeningData !== 'undefined') {
     });
 }
 
-// ผนวกข้อมูลบทเรียนภาษาญี่ปุ่นเพื่อการดำรงชีวิต いろどり (Irodori: 生活の日本語)
-if (typeof irodoriData !== 'undefined') {
-    Object.keys(irodoriData).forEach(k => {
-        defaultQuizModes[k] = irodoriData[k];
+// ผนวกข้อมูลคำศัพท์และข้อสอบ 日本語総まとめ N3
+if (typeof n3SouMatomeData !== 'undefined') {
+    Object.keys(n3SouMatomeData).forEach(k => {
+        defaultQuizModes[k] = n3SouMatomeData[k];
     });
 }
