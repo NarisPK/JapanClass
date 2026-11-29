@@ -450,7 +450,7 @@ const bookConfigs = {
     6: {
         num: 6,
         title: "日本語総まとめ N3 (Nihongo Sou Matome N3)",
-        rangeText: "คลังคำศัพท์ & ไวยากรณ์ N3 (総まとめ 語彙・文法)",
+        rangeText: "สัปดาห์ที่ 1 (1-1 ถึง 1-3 รวม 116 คำ)",
         vocabLabel: "📘 ควิซคำศัพท์ N3",
         flashcardLabel: "🎴 บัตรคำศัพท์ N3",
         grammarLabel: "⛩️ ไวยากรณ์ N3",
@@ -468,7 +468,7 @@ const bookConfigs = {
         textSub: "text-blue-600/80 dark:text-blue-300",
         badgeColor: "text-blue-500",
         badgeIcon: "fa-book-bookmark",
-        mascotMsg: "ยินดีต้อนรับสู่โหมด 日本語総まとめ N3 ค๊า! 📘✨ มาติวคำศัพท์ระดับ JLPT N3 สัปดาห์ที่ 1 วันที่ 1 กันเลยนะค๊า!"
+        mascotMsg: "ยินดีต้อนรับสู่โหมด 日本語総まとめ N3 ค๊า! 📘✨ มีคำศัพท์สัปดาห์ที่ 1 (1-1, 1-2, 1-3) ครบ 116 คำ พร้อมลุยแล้วนะค๊า!"
     }
 };
 
@@ -1010,8 +1010,8 @@ function renderCategoryTabs() {
     } else if (currentBook === 6) {
         container.className = "grid grid-cols-3 gap-2 p-1.5 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-blue-100 dark:border-slate-700 max-w-xl mx-auto shadow-sm";
         const tabs = [
-            { id: 'vocab', label: '📘 ควิซคำศัพท์ N3', count: '総まとめ 1-1' },
-            { id: 'flashcard', label: '🎴 บัตรคำศัพท์ N3', count: '39 คำ ↺' },
+            { id: 'vocab', label: '📘 ควิซคำศัพท์ N3', count: 'สัปดาห์ 1 (116 คำ)' },
+            { id: 'flashcard', label: '🎴 บัตรคำศัพท์ N3', count: '116 คำ ↺' },
             { id: 'grammar', label: '⛩️ ไวยากรณ์ N3', count: 'เร็วๆ นี้' }
         ];
         container.innerHTML = tabs.map(t => {
@@ -1369,6 +1369,21 @@ function renderModesList() {
             keys.sort((a, b) => {
                 const idxA = vocabOrder.indexOf(a);
                 const idxB = vocabOrder.indexOf(b);
+                if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+                if (idxA !== -1) return -1;
+                if (idxB !== -1) return 1;
+                return 0;
+            });
+        } else if (currentBook === 6) {
+            const n3Order = [
+                'n3_soumatome_all_1',
+                'n3_soumatome_1_1',
+                'n3_soumatome_1_2',
+                'n3_soumatome_1_3'
+            ];
+            keys.sort((a, b) => {
+                const idxA = n3Order.indexOf(a);
+                const idxB = n3Order.indexOf(b);
                 if (idxA !== -1 && idxB !== -1) return idxA - idxB;
                 if (idxA !== -1) return -1;
                 if (idxB !== -1) return 1;
